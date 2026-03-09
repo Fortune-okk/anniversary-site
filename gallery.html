@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery | Our 3 Year Anniversary</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap"/>
+  <style>
+    :root {
+      --primary: #e91e63;
+      --dark-overlay: rgba(0,0,0,0.55);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #333;
+      overflow-x: hidden;
+      transition: opacity 0.6s ease;
+    }
+
+    body.fade-out {
+      opacity: 0;
+    }
+
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      z-index: 100;
+      background: rgba(0,0,0,0.3);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .menu-btn:hover {
+      background: rgba(0,0,0,0.5);
+    }
+
+    .menu {
+      position: fixed;
+      inset: 0 0 0 30%;
+      background: white;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 90;
+      padding-top: 5rem;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.18);
+    }
+
+    .menu.active {
+      transform: translateX(0);
+    }
+
+    .menu a {
+      display: block;
+      padding: 1.2rem 2rem;
+      color: #333;
+      text-decoration: none;
+      font-size: 1.25rem;
+      transition: background 0.2s, padding-left 0.3s;
+    }
+
+    .menu a:hover {
+      background: #ffebee;
+      padding-left: 2.5rem;
+    }
+
+    /* Gallery Section */
+    header {
+      height: 60vh;
+      min-height: 500px;
+      background: linear-gradient(var(--dark-overlay), var(--dark-overlay)),
+                  url('https://images.unsplash.com/photo-1483752251210-e98e00606dbd?ixlib=rb-4.0.3&auto=format&fit=crop') center/cover no-repeat;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.5rem;
+      position: relative;
+    }
+
+    header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.5rem, 10vw, 6.5rem);
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: clamp(1.2rem, 4vw, 1.6rem);
+      max-width: 700px;
+      opacity: 0.92;
+    }
+
+    .gallery-container {
+      padding: 80px 5% 120px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      aspect-ratio: 4 / 5;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 50px rgba(233, 30, 99, 0.25);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 1.4rem;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+      opacity: 0.7;
+      z-index: 10;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu {
+        inset: 0;
+      }
+      header {
+        height: 50vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu-btn" aria-label="Toggle menu" onclick="toggleMenu()">☰</div>
+
+  <nav class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="letter.html">Letter</a>
+    <a href="gallery.html">Gallery</a>
+  </nav>
+
+  <header>
+    <h1>Our Moments</h1>
+    <p>Captured forever in these three beautiful years</p>
+  </header>
+
+  <div class="gallery-container">
+    <div class="gallery-grid">
+      <!-- Sunset / Beach romantic moments -->
+      <div class="gallery-item">
+        <img src="https://thumbs.dreamstime.com/b/couple-strolls-glowing-sunset-partners-hold-hands-enjoying-peaceful-sunset-walk-along-shoreline-gentle-waves-warm-431555756.jpg" alt="Couple holding hands at sunset beach">
+      </div>
+      <div class="gallery-item">
+        <img src="https://thumbs.dreamstime.com/b/couple-holding-hands-watching-sunset-beach-couple-holding-hands-watching-sunset-beach-silhouette-romantic-young-couple-429442549.jpg" alt="Silhouette couple at sunset">
+      </div>
+      <div class="gallery-item">
+        <img src="https://thumbs.dreamstime.com/b/sunset-beach-couple-travel-holding-hands-romance-tropical-island-vacation-honeymoon-seaside-golden-hour-man-woman-327078374.jpg" alt="Romantic sunset walk">
+      </div>
+
+      <!-- Kissing / Intimate moments -->
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1483752251210-e98e00606dbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=3000&q=80" alt="Couple kissing silhouette at beach">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.pexels.com/photos/16956035/pexels-photo-16956035/free-photo-of-silhouettes-of-two-people-kissing-at-the-beach.jpeg" alt="Sunset beach kiss silhouette">
+      </div>
+      <div class="gallery-item">
+        <img src="https://thumbs.dreamstime.com/b/couple-kissing-beach-sunset-romantic-golden-hour-embrace-romantic-couple-kissing-beach-sunset-enjoying-tender-366746104.jpg" alt="Romantic beach embrace">
+      </div>
+
+      <!-- Laughing / Joyful candid moments -->
+      <div class="gallery-item">
+        <img src="https://st4.depositphotos.com/12731704/20660/i/1600/depositphotos_206607410-stock-photo-cheerful-young-couple-having-fun.jpg" alt="Couple laughing together outdoors">
+      </div>
+      <div class="gallery-item">
+        <img src="https://thumbs.dreamstime.com/b/laughing-young-black-couple-piggyback-garden-to-camera-85210239.jpg" alt="Piggyback fun moment">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/535a7acfe4b0250fbbc2dca4/1594309183476-XY8WLAKNSPSQPDQM6H96/Corynn_Fowler_Photography_Toronto_Collingwood_Wedding_Photographer_candid_Natural_engagement_photographs_high_park_Toronto35.jpg" alt="Couple hugging in nature">
+      </div>
+
+      <!-- Flower field / Romantic walks -->
+      <div class="gallery-item">
+        <img src="https://us.images.westend61.de/0001999294pw/a-young-couple-in-love-celebrates-their-anniversary-with-a-romantic-date-in-a-lavender-field-at-sunset-the-guy-picks-up-his-girlfriend-in-his-arms-and-they-walk-among-the-flowers-looking-at-each-other-and-smiling-ADSF60661.jpg" alt="Couple in lavender field">
+      </div>
+      <div class="gallery-item">
+        <img src="https://thumbs.dreamstime.com/b/love-couple-hug-field-vacation-care-romance-connection-space-embrace-man-happy-woman-countryside-flowers-415644392.jpg" alt="Couple embracing in flower field">
+      </div>
+      <div class="gallery-item">
+        <img src="https://theoberports.com/wp-content/uploads/2017/06/anniversary.jpg" alt="Couple walking hand in hand in field">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('menu').classList.toggle('active');
+    }
+
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 18 + 12) + 'px';
+      heart.style.animationDuration = (Math.random() * 4 + 5) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+
+    setInterval(createHeart, 700);
+
+    // Smooth page transitions
+    document.querySelectorAll('a[href]').forEach(link => {
+      link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        if (href.startsWith('#') || href.startsWith('http')) return;
+
+        e.preventDefault();
+        document.body.classList.add('fade-out');
+        setTimeout(() => {
+          window.location.href = href;
+        }, 600);
+      });
+    });
+  </script>
+</body>
+</html>

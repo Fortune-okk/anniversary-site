@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Letter | Our 3 Year Anniversary</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap"/>
+  <style>
+    :root {
+      --primary: #e91e63;
+      --dark-overlay: rgba(0,0,0,0.55);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #333;
+      overflow-x: hidden;
+      transition: opacity 0.6s ease;
+      line-height: 1.8;
+    }
+
+    body.fade-out {
+      opacity: 0;
+    }
+
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      z-index: 100;
+      background: rgba(0,0,0,0.3);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .menu-btn:hover {
+      background: rgba(0,0,0,0.5);
+    }
+
+    .menu {
+      position: fixed;
+      inset: 0 0 0 30%;
+      background: white;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 90;
+      padding-top: 5rem;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.18);
+    }
+
+    .menu.active {
+      transform: translateX(0);
+    }
+
+    .menu a {
+      display: block;
+      padding: 1.2rem 2rem;
+      color: #333;
+      text-decoration: none;
+      font-size: 1.25rem;
+      transition: background 0.2s, padding-left 0.3s;
+    }
+
+    .menu a:hover {
+      background: #ffebee;
+      padding-left: 2.5rem;
+    }
+
+    header {
+      height: 70vh;
+      min-height: 500px;
+      background: linear-gradient(var(--dark-overlay), var(--dark-overlay)),
+                  url('https://thumbs.dreamstime.com/b/silhouette-young-couple-love-background-sunset-silhouette-young-couple-love-background-sunset-302902227.jpg') center/cover no-repeat;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.5rem;
+    }
+
+    header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(4rem, 12vw, 7.5rem);
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: clamp(1.3rem, 4.5vw, 1.8rem);
+      max-width: 700px;
+      opacity: 0.95;
+    }
+
+    .letter-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 80px 5% 120px;
+    }
+
+    .letter {
+      background: #fffaf5;
+      padding: 60px 50px;
+      border: 1px solid #ffebee;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(233, 30, 99, 0.08);
+      position: relative;
+    }
+
+    .letter::before {
+      content: 'To my love,';
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      color: var(--primary);
+      position: absolute;
+      top: 30px;
+      left: 50px;
+      opacity: 0.9;
+    }
+
+    .letter h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.8rem;
+      color: var(--primary);
+      text-align: center;
+      margin: 2rem 0 1.5rem;
+      font-weight: normal;
+    }
+
+    .letter .date {
+      text-align: right;
+      font-style: italic;
+      color: #777;
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+    }
+
+    .letter p {
+      margin-bottom: 1.6rem;
+      font-size: 1.15rem;
+      color: #444;
+    }
+
+    .letter .closing {
+      margin-top: 4rem;
+      text-align: right;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .letter .signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      margin-top: 1rem;
+      color: #e91e63;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 1.4rem;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+      opacity: 0.7;
+      z-index: 10;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .letter {
+        padding: 50px 30px;
+      }
+      header {
+        height: 60vh;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu {
+        inset: 0;
+      }
+      .letter h2 {
+        font-size: 3rem;
+      }
+      .letter .signature {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu-btn" aria-label="Toggle menu" onclick="toggleMenu()">☰</div>
+
+  <nav class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="letter.html">Letter</a>
+    <a href="gallery.html">Gallery</a>
+  </nav>
+
+  <header>
+    <h1>My Forever</h1>
+    <p>Three years of you... and still counting every heartbeat</p>
+  </header>
+
+  <div class="letter-container">
+    <div class="letter">
+      <h2>Dear [Your Partner's Name],</h2>
+
+      <div class="date">March 9, 2026</div>
+
+      <p>Three years ago, I didn't know how deeply one person could change everything. But then you walked into my world — with your smile that lights up the darkest days, your laugh that feels like home, and your heart that somehow always knows exactly what mine needs.</p>
+
+      <p>These past three years have been the most beautiful chapter of my life. We've laughed until we couldn't breathe, held each other through tears, danced in the kitchen at 2 a.m., and built a thousand little memories that I replay like my favorite song. Every adventure, every quiet moment, every "I love you" whispered in the dark — they've all woven into something unbreakable.</p>
+
+      <p>You make ordinary days feel magical. You make hard days bearable. You make me want to be better, kinder, braver — because loving you has shown me what real love looks like. It's patient. It's safe. It's choosing each other every single day, even when it's not easy.</p>
+
+      <p>Today, on our third anniversary, I just want you to know: I am endlessly grateful for you. For the way you love me — flaws, quirks, and all. For believing in us even when I doubt myself. For being my safe place, my biggest cheerleader, and my favorite person in the entire world.</p>
+
+      <p>Here's to three incredible years... and to forever more. I can't wait to see every tomorrow with you by my side.</p>
+
+      <p>I love you more than words could ever say.</p>
+
+      <div class="closing">
+        <p>Forever yours,</p>
+        <p class="signature">[Your Name]</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('menu').classList.toggle('active');
+    }
+
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 18 + 12) + 'px';
+      heart.style.animationDuration = (Math.random() * 4 + 5) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+
+    setInterval(createHeart, 700);
+
+    // Smooth page transitions
+    document.querySelectorAll('a[href]').forEach(link => {
+      link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        if (href.startsWith('#') || href.startsWith('http')) return;
+
+        e.preventDefault();
+        document.body.classList.add('fade-out');
+        setTimeout(() => {
+          window.location.href = href;
+        }, 600);
+      });
+    });
+  </script>
+</body>
+</html>
